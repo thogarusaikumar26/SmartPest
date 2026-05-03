@@ -117,27 +117,27 @@ def predict_from_path(image_path: str):
     p3 = p3.cpu().numpy()
     p4 = p4.cpu().numpy()
 
-    # meta_input = np.hstack([p1, p2, p3, p4])
-    # dmatrix = xgb.DMatrix(meta_input)
+    meta_input = np.hstack([p1, p2, p3, p4])
+    dmatrix = xgb.DMatrix(meta_input)
 
-    # meta_probs = meta_model.predict(dmatrix)
-    # meta_probs = np.array(meta_probs)
+    meta_probs = meta_model.predict(dmatrix)
+    meta_probs = np.array(meta_probs)
 
-    # if meta_probs.ndim == 1:
-    #     meta_probs = np.vstack([1 - meta_probs, meta_probs]).T
+    if meta_probs.ndim == 1:
+        meta_probs = np.vstack([1 - meta_probs, meta_probs]).T
 
-    # idx = np.argmax(meta_probs)
-    # conf = float(meta_probs[0][idx])
-    # pest_name = CLASS_NAMES[idx]
-
-    all_probs = np.stack([p1, p2, p3, p4], axis=0) 
-
-    max_probs = np.max(all_probs, axis=0)   
-
-    idx = int(np.argmax(max_probs, axis=1)[0])
-    conf = float(max_probs[0][idx])
-
+    idx = np.argmax(meta_probs)
+    conf = float(meta_probs[0][idx])
     pest_name = CLASS_NAMES[idx]
+
+    # all_probs = np.stack([p1, p2, p3, p4], axis=0) 
+
+    # max_probs = np.max(all_probs, axis=0)   
+
+    # idx = int(np.argmax(max_probs, axis=1)[0])
+    # conf = float(max_probs[0][idx])
+
+    # pest_name = CLASS_NAMES[idx]
 
     if conf < 0.40:
         pest_name = "Unknown Pest"
