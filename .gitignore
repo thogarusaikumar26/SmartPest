@@ -1,0 +1,5 @@
+smartpest_backend/models/
+*.pth
+*.pt
+*.h5
+*.ckpt
